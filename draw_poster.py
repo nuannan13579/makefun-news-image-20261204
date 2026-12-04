@@ -37,8 +37,8 @@ F_EYEBROW = font("DejaVuSans-Bold.ttf", 22)
 F_DATE = font("DejaVuSans-Bold.ttf", 52)
 F_SUB = font("DejaVuSans.ttf", 21)
 F_KICK = font("DejaVuSans-Bold.ttf", 17)
-F_HEAD = font("DejaVuSans-Bold.ttf", 27)
-F_BODY = font("DejaVuSans.ttf", 18)
+F_HEAD = font("DejaVuSans-Bold.ttf", 25)
+F_BODY = font("DejaVuSans.ttf", 17)
 F_FOOT = font("DejaVuSans.ttf", 16)
 F_NUM = font("DejaVuSans-Bold.ttf", 15)
 
@@ -47,42 +47,42 @@ STORIES = [
         "kicker": "UKRAINE",
         "color": RED,
         "icon": "blast",
-        "headline": "Third day of strikes\nhits Kyiv mall",
-        "body": "A Russian strike hit the Oasis mall in Kyiv's Obolon district, killing four people and wounding twelve, on the third straight day of daytime attacks.",
+        "headline": "Third day of strikes hits Kyiv mall",
+        "body": "A Russian strike hit the Oasis mall in Kyiv's Obolon district, killing four and wounding twelve, on the third straight day of daytime attacks.",
     },
     {
         "kicker": "UNITED STATES",
         "color": BLUE,
         "icon": "chip",
-        "headline": "Huang admits chips\nwere smuggled",
-        "body": "Nvidia's Jensen Huang told a Senate hearing he believes computers carrying Nvidia AI chips are being smuggled to China through a complex supply chain.",
+        "headline": "Huang admits chips were smuggled",
+        "body": "Nvidia chief Jensen Huang told a Senate hearing he believes computers carrying Nvidia AI chips are being smuggled to China.",
     },
     {
         "kicker": "MARKETS",
         "color": ORANGE,
         "icon": "bitcoin",
-        "headline": "Bitcoin plunges 13%\nto two-year low",
-        "body": "Bitcoin fell about 13% to near $51,000 after the NSA warned AI discoveries threaten today's encryption and urged a faster move to post-quantum standards.",
+        "headline": "Bitcoin plunges 13% to two-year low",
+        "body": "Bitcoin fell about 13% to near $51,000 after the NSA warned AI discoveries threaten today's encryption.",
     },
     {
         "kicker": "INDIA",
         "color": GOLD,
         "icon": "parliament",
-        "headline": "Women's quota clears\nParliament",
+        "headline": "Women's quota clears Parliament",
         "body": "The Rajya Sabha passed three bills 177\u201365, paving the way for 33% of seats in the Lok Sabha and state assemblies to be reserved for women.",
     },
     {
         "kicker": "CHINA",
         "color": TEAL,
         "icon": "bank",
-        "headline": "PBOC injects \u00a5800bn;\nHKEX eyes longer hours",
-        "body": "China's central bank will run \u00a5800bn of 3-month outright reverse repos today, while Hong Kong's exchange consults on trading from 6 a.m. to 1 a.m.",
+        "headline": "PBOC injects \u00a5800bn; HKEX eyes longer hours",
+        "body": "China's central bank runs \u00a5800bn of 3-month outright reverse repos today; Hong Kong's exchange consults on trading from 6 a.m. to 1 a.m.",
     },
     {
         "kicker": "CLIMATE",
         "color": CORAL,
         "icon": "elnino",
-        "headline": "Strongest El Ni\u00f1o on\nrecord runs into 2027",
+        "headline": "Strongest El Ni\u00f1o on record runs into 2027",
         "body": "The WMO says the record El Ni\u00f1o is near-certain to last through March 2027, with Pacific seas running a record 3.6\u00b0C above normal.",
     },
 ]
@@ -117,15 +117,16 @@ def draw_icon(d, kind, cx, cy, color, s=30):
         d.rectangle([cx - s * 0.55, cy - s * 0.1, cx + s * 0.55, cy + s * 0.75], fill=color)
         d.rectangle([cx - s * 0.35, cy + s * 0.15, cx - s * 0.12, cy + s * 0.5], fill=PAPER)
         d.rectangle([cx + s * 0.12, cy + s * 0.15, cx + s * 0.35, cy + s * 0.5], fill=PAPER)
-        bx, by = cx, cy - s * 0.55
-        for k in range(8):
-            a = math.pi * k / 4
-            x0 = bx + math.cos(a) * s * 0.28
-            y0 = by + math.sin(a) * s * 0.28
-            x1 = bx + math.cos(a) * s * 0.62
-            y1 = by + math.sin(a) * s * 0.62
+        bx, by = cx, cy - s * 0.5
+        for k in range(10):
+            a = math.pi * k / 5
+            x0 = bx + math.cos(a) * s * 0.3
+            y0 = by + math.sin(a) * s * 0.3
+            x1 = bx + math.cos(a) * s * 0.72
+            y1 = by + math.sin(a) * s * 0.72
             d.line([x0, y0, x1, y1], fill=(226, 88, 34), width=5)
-        d.ellipse([bx - s * 0.22, by - s * 0.22, bx + s * 0.22, by + s * 0.22], fill=(245, 196, 66))
+        d.ellipse([bx - s * 0.26, by - s * 0.26, bx + s * 0.26, by + s * 0.26], fill=(245, 196, 66))
+        d.ellipse([bx - s * 0.12, by - s * 0.12, bx + s * 0.12, by + s * 0.12], fill=(226, 88, 34))
     elif kind == "chip":
         d.rounded_rectangle([cx - s * 0.55, cy - s * 0.55, cx + s * 0.55, cy + s * 0.55], radius=8, fill=color)
         d.rectangle([cx - s * 0.22, cy - s * 0.22, cx + s * 0.22, cy + s * 0.22], fill=PAPER)
@@ -143,7 +144,9 @@ def draw_icon(d, kind, cx, cy, color, s=30):
         d.line([ax, ay - 16, ax, ay + 10], fill=RED, width=6)
         d.polygon([(ax - 9, ay + 2), (ax + 9, ay + 2), (ax, ay + 16)], fill=RED)
     elif kind == "parliament":
-        # domed parliament building with columns
+        # domed parliament building with columns and a small flag
+        d.line([cx, cy - s * 0.95, cx, cy - s * 0.68], fill=color, width=3)
+        d.polygon([(cx, cy - s * 0.95), (cx + s * 0.28, cy - s * 0.86), (cx, cy - s * 0.77)], fill=RED)
         d.polygon([(cx - s * 0.5, cy - s * 0.1), (cx, cy - s * 0.7), (cx + s * 0.5, cy - s * 0.1)], fill=color)
         d.rectangle([cx - s * 0.62, cy - s * 0.1, cx + s * 0.62, cy + s * 0.05], fill=color)
         for i in (-2, -1, 0, 1, 2):
@@ -213,17 +216,18 @@ def main():
         draw_icon(d, st["icon"], mcx, mcy, st["color"])
         # kicker
         centre_text(d, (x + pw // 2, y + 122), st["kicker"], F_KICK, st["color"])
-        # headline (explicit two lines, centred)
+        # headline: wrapped to the card, centred, at most three lines
+        head_lines = wrap(d, st["headline"], F_HEAD, pw - 36)[:3]
         hy = y + 150
-        for ln in st["headline"].split("\n"):
+        for ln in head_lines:
             centre_text(d, (x + pw // 2, hy), ln, F_HEAD, INK)
-            hy += 33
-        # body (wrapped, centred)
+            hy += 31
+        # body (wrapped, centred); fewer lines when the headline took three
         body_lines = wrap(d, st["body"], F_BODY, pw - 40)
         by = hy + 10
-        for ln in body_lines[:5]:
+        for ln in body_lines[: 6 if len(head_lines) <= 2 else 5]:
             centre_text(d, (x + pw // 2, by), ln, F_BODY, BODY)
-            by += 24
+            by += 23
         # story number
         d.text((x + pw - 18, y + ph - 26), str(i + 1), font=F_NUM, fill=MUTED, anchor="ra")
 
